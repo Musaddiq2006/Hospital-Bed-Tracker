@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+#### Others ###
+.env
+.env
+src/main/resources/application.properties
