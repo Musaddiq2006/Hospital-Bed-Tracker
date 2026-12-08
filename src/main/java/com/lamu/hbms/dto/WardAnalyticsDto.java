@@ -9,4 +9,3 @@ public record WardAnalyticsDto(
     long occupancyPercentage,
     String statusColor
 ) {}
-s
