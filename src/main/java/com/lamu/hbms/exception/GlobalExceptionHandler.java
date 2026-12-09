@@ -26,4 +26,9 @@ public class GlobalExceptionHandler {
         Map<String,String> error = Map.of("error",ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<Map<String,String>> handleBadCredentials(BadCredentialsException ex){
+        Map<String,String> error= Map.of("error",ex.getMessage());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+    }
 }
