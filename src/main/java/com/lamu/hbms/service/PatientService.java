@@ -18,6 +18,7 @@ import com.lamu.hbms.dto.ClinicalUpdateRequestDto;
 import com.lamu.hbms.exception.BedUnavailableException;
 import com.lamu.hbms.exception.DuplicateAdmissionException;
 import com.lamu.hbms.exception.ResourceNotFoundException;
+import com.lamu.hbms.model.GenderEnum;
 import com.lamu.hbms.model.PatientRecordEnum;
 import com.lamu.hbms.model.PatientStatusEnum;
 import com.lamu.hbms.model.User;
@@ -54,7 +55,7 @@ public class PatientService {
             );
         }
         Ward ward = wardRepo.findById(req.wardId())
-                    .orElseThrow(()-> new ResourceNotFoundException("Patient not found with ID: "+ req.wardId()));
+                    .orElseThrow(()-> new ResourceNotFoundException("Ward not found with ID: "+ req.wardId()));
         if(ward.getVacantBeds()<=0){
             throw new BedUnavailableException("No vacant beds available in ward:"+ward.getName());
         }
@@ -96,7 +97,7 @@ public class PatientService {
         patient.setDischargedAt(LocalDateTime.now());   
         
         Ward ward = patient.getWard();
-        if(ward.getVacantBeds()<ward.getTotalBeds()){
+        if(ward != null && ward.getVacantBeds()<ward.getTotalBeds()){
             ward.setVacantBeds(ward.getVacantBeds()+1);
             wardRepo.save(ward);
         }
@@ -109,7 +110,7 @@ public class PatientService {
 
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(file.getInputStream(), StandardCharsets.UTF_8))) {
-            reader.readLine(); // Skip header: patient_name,room_type,action
+            reader.readLine();
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] cols = line.split(",");
@@ -126,7 +127,7 @@ public class PatientService {
                     throw new ResourceNotFoundException("Ward not found in CSV: " + roomType);
                 }
 
-                if ("ADMIT".equals(action)) {
+                                if ("ADMIT".equals(action)) {
                     if (ward.getVacantBeds() <= 0) {
                         throw new BedUnavailableException("No vacant beds in ward: " + ward.getName());
                     }
@@ -134,12 +135,18 @@ public class PatientService {
 
                     PatientRecordEnum record = new PatientRecordEnum();
                     record.setFullName(patientName);
+                    record.setAge(0);
+                    record.setGender(GenderEnum.OTHER);
+                    record.setContactNumber("N/A");
+                    record.setReasonForVisit("CSV Batch Import");
                     record.setWard(ward);
                     record.setStatus(PatientStatusEnum.ADMITTED);
+                    record.setAdmittedAt(LocalDateTime.now());
                     recordsToSave.add(record);
                 } else if ("DISCHARGE".equals(action) && ward.getVacantBeds() < ward.getTotalBeds()) {
                     ward.setVacantBeds(ward.getVacantBeds() + 1);
                 }
+
             }
 
             wardRepo.saveAll(wardsByName.values());
@@ -153,6 +160,7 @@ public class PatientService {
     private PatientRecordEnum mapToNewAdmission(AdmissionRequestDto req, Ward ward, User doctor) {
         PatientRecordEnum record = new PatientRecordEnum();
         record.setFullName(req.fullName());
+        record.setAdmittedAt(LocalDateTime.now());
         record.setAge(req.age());
         record.setGender(req.gender());
         record.setContactNumber(req.contactNumber());
