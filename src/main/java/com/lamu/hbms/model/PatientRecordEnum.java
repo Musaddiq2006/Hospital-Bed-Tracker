@@ -20,8 +20,8 @@ import lombok.Setter;
 @Getter 
 @Setter 
 @Table(name="patient_record")
-public class PatientRecord {
-     @Id
+public class PatientRecordEnum {
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -33,7 +33,7 @@ public class PatientRecord {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Gender gender;
+    private GenderEnum gender;
 
     @Column(nullable = false, length = 15)
     private String contactNumber;
@@ -45,7 +45,7 @@ public class PatientRecord {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private PatientStatus status = PatientStatus.WAITING;
+    private PatientStatusEnum status = PatientStatusEnum.WAITING;
 
 
     @Column(columnDefinition = "TEXT")

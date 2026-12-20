@@ -5,11 +5,11 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.lamu.hbms.model.PatientRecord;
-import com.lamu.hbms.model.PatientStatus;
+import com.lamu.hbms.model.PatientRecordEnum;
+import com.lamu.hbms.model.PatientStatusEnum;
 import com.lamu.hbms.model.User;
 
-public interface PatientRecordRepo extends JpaRepository<PatientRecord,Long>{
-    boolean existsByContactNumberAndStatusIn(String contactNumber, Collection<PatientStatus> statuses);
-    List<PatientRecord> findByAssignedDoctorAndStatus(User assignedDoctor, PatientStatus status);
+public interface PatientRecordRepo extends JpaRepository<PatientRecordEnum,Long>{
+    boolean existsByContactNumberAndStatusIn(String contactNumber, Collection<PatientStatusEnum> statuses);
+    List<PatientRecordEnum> findByAssignedDoctorAndStatus(User assignedDoctor, PatientStatusEnum status);
 }

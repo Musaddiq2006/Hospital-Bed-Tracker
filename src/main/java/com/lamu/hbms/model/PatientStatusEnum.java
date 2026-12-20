@@ -1,6 +1,6 @@
 package com.lamu.hbms.model;
 
-public enum PatientStatus {
+public enum PatientStatusEnum {
     WAITING,ADMITTED,
     DISCHARGED, 
 }

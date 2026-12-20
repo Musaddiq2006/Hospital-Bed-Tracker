@@ -1,6 +1,6 @@
 package com.lamu.hbms.dto;
 
-import com.lamu.hbms.model.Gender;
+import com.lamu.hbms.model.GenderEnum;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -14,7 +14,7 @@ public record AdmissionRequestDto(
     Integer age,
 
     @NotNull(message = "Gender is required")
-    Gender gender,
+    GenderEnum gender,
 
     @NotBlank(message = "Contact number is required")
     String contactNumber,
