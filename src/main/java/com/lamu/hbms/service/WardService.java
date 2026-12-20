@@ -21,8 +21,13 @@ public class WardService {
     }
 
     public Ward createWard(Ward ward) {
-        return wardRepo.save(ward);
+    if (ward.getTotalBeds() <= 0) {
+        throw new IllegalArgumentException("Total beds must be at least 1");
     }
+    ward.setVacantBeds(ward.getTotalBeds());
+    return wardRepo.save(ward);
+    }
+
 
     public void deleteWard(Long id) {
         if (!wardRepo.existsById(id)) {
